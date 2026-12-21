@@ -6,21 +6,15 @@ import {
   ChevronRight,
   Cloud,
   Crown,
-  Heart,
   Mail,
   Moon,
-  Music,
-  Paperclip,
   RotateCcw,
-  Sparkles,
   Sun,
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { LETTER_IMAGE_URL } from '../../data/folioData';
 import type { GreetingConfig, PageId } from '../../types/folio';
 import {
-  InteractiveMakeAWishCake,
   PinkRibbonGiftIcon,
   ShinchanCharacter,
 } from '../ShinchanIllustrations';
@@ -43,8 +37,6 @@ type SurpriseStep =
   | 'excited'
   | 'gifts'
   | 'story-card'
-  | 'birthday-card'
-  | 'make-a-wish'
   | 'name-meaning'
   | 'fav-person'
   | 'final-blessing';
@@ -176,7 +168,6 @@ export function SurprisePage({
   const [step, setStep] = useState<SurpriseStep>('ask');
   const [openedGifts, setOpenedGifts] = useState<number[]>([]);
   const [storyFilter, setStoryFilter] = useState<'all' | 'part1' | 'part2' | 'part3'>('all');
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [burstingGiftNum, setBurstingGiftNum] = useState<1 | 2 | 3 | null>(null);
 
   const burstTimerRef = useRef<number | null>(null);
@@ -256,8 +247,6 @@ export function SurprisePage({
               onClick={() => {
                 if (step === 'how-dare' || step === 'excited') goStep('ask');
                 else if (step === 'gifts') goStep('excited');
-                else if (step === 'birthday-card') goStep('story-card');
-                else if (step === 'make-a-wish') goStep('birthday-card');
                 else goStep('gifts');
               }}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border-2 border-[#090410] bg-[#12091E]/88 text-xs font-bold text-[#FFE8A3] shadow-[0_0_14px_rgba(244,114,182,0.3)] hover:border-[#F472B6] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
@@ -501,20 +490,7 @@ export function SurprisePage({
               />
             </div>
 
-            <div className="relative z-20 flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-1">
-              <button
-                type="button"
-                onClick={() => {
-                  onEnsureMusic();
-                  playGiftOpenSound();
-                  setOpenedGifts([1, 2, 3]);
-                }}
-                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-xl border-2 border-[#FFE8A3] bg-[#1A0D2E]/92 text-[#FFE8A3] text-xs sm:text-sm font-black shadow-[0_4px_0_#090410,0_0_20px_rgba(253,224,71,0.3)] hover:bg-[#2B144A] hover:text-white active:translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>{openedGifts.length >= 3 ? 'All 3 Gifts Opened!' : 'Open All Gifts'}</span>
-              </button>
-
+            <div className="relative z-20 flex items-center justify-center pt-1">
               <button
                 type="button"
                 onClick={() => onNavigate('balloons')}
@@ -639,166 +615,16 @@ export function SurprisePage({
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => goStep('birthday-card')}
+                    onClick={() => goStep('gifts')}
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-[3px] border-[#090410] bg-gradient-to-r from-[#4C1D95] to-[#9D174D] text-[#FFE8A3] text-xs font-black shadow-[0_0_20px_rgba(244,114,182,0.45)] hover:text-white hover:brightness-110 transition-all cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <span>Birthday Card</span>
+                    <span>Back to Gifts</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                   <StepNextArrow
-                    label="Open Birthday Card"
-                    onClick={() => goStep('birthday-card')}
+                    label="Return to gift boxes"
+                    onClick={() => goStep('gifts')}
                   />
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* GIFT 1B: "HAPPY Birthday" Card (Dark Velvet Edition) */}
-        {step === 'birthday-card' && (
-          <div
-            key="step-birthday-card"
-            className="animate-canva-slide relative z-20 flex-1 flex flex-col justify-center py-3"
-          >
-            <div className="mx-auto w-full rounded-[28px] border-2 border-[#F472B6]/80 bg-[#0D0718]/88 p-6 sm:p-9 shadow-[0_0_36px_rgba(244,114,182,0.3),0_24px_56px_rgba(0,0,0,0.7)]">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                <div className="lg:col-span-6 lg:pl-6 text-center lg:text-left space-y-4">
-                  <div className="inline-block rounded-xl border border-[#F472B6]/60 bg-gradient-to-r from-[#3B0F3D] to-[#1D0B38] px-4 py-2 text-xs sm:text-sm font-extrabold text-[#FFE8A3]">
-                    Hi buddy, I&apos;m Shinchan! 🎶 I even warmed up my singing voice for you!
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="inline-flex items-center gap-2 justify-center lg:justify-start">
-                      <p className="text-4xl sm:text-6xl font-black tracking-tight text-white">
-                        HAPPY
-                      </p>
-                      <Sparkles className="w-6 h-6 text-[#FFE8A3]" />
-                    </div>
-                    <h1 className="font-serif italic text-5xl sm:text-7xl font-black text-[#F472B6] leading-none drop-shadow-[0_0_18px_rgba(244,114,182,0.55)]">
-                      Birthday
-                    </h1>
-                  </div>
-
-                  <p className="text-sm sm:text-base leading-relaxed font-semibold text-[#F1F5F9] max-w-md mx-auto lg:mx-0">
-                    Happy birthday! Wishing you a little bit of happiness, love, laughter, and joy
-                    today always.
-                  </p>
-
-                  <div className="inline-block rounded-xl border-2 border-[#FFE8A3] bg-gradient-to-r from-[#4C1D95] via-[#9D174D] to-[#0E7490] px-9 py-2 shadow-[0_0_22px_rgba(253,224,71,0.35)]">
-                    <span className="font-serif italic text-2xl font-black text-white">
-                      {config.recipientName}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-6 flex flex-col sm:flex-row items-center justify-center gap-4">
-                  <div className="relative flex flex-col items-center">
-                    <div className="relative p-3 bg-gradient-to-br from-[#F472B6] to-[#38BDF8] border-[3px] border-[#090410] rounded-2xl shadow-[0_0_28px_rgba(56,189,248,0.45)] rotate-2">
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -top-4 right-5 z-20 rotate-12 text-[#FFE8A3] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
-                      >
-                        <Paperclip className="w-8 h-8 stroke-[2.4]" />
-                      </div>
-
-                      <div className="bg-[#090410] p-2 rounded-xl shadow-inner">
-                        {!failedImages['card-photo'] ? (
-                          <img
-                            src={LETTER_IMAGE_URL}
-                            alt="Birthday keepsake photo"
-                            referrerPolicy="no-referrer"
-                            onError={() =>
-                              setFailedImages((prev) => ({ ...prev, 'card-photo': true }))
-                            }
-                            className="w-48 h-48 sm:w-56 sm:h-56 object-cover rounded-lg"
-                          />
-                        ) : (
-                          <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-lg bg-[#1F0F33] flex items-center justify-center">
-                            <Heart className="w-12 h-12 text-[#F472B6] fill-[#F472B6]" />
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="relative -mt-10 sm:-mt-12 self-end mr-[-12px] z-20 flex items-end gap-1">
-                      <Music className="animate-note-float w-4 h-4 text-[#FFE8A3] mb-16" />
-                      <ShinchanCharacter pose="singer" className="w-36 sm:w-44 h-auto" />
-                    </div>
-                  </div>
-
-                  <div className="flex flex-row sm:flex-col items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => goStep('make-a-wish')}
-                      className="w-16 h-16 rounded-full border-[3px] border-[#090410] bg-gradient-to-br from-[#F472B6] to-[#7C3AED] text-white font-serif text-[11px] font-black leading-tight shadow-[0_0_22px_rgba(244,114,182,0.55)] hover:scale-105 transition-all cursor-pointer flex items-center justify-center text-center"
-                    >
-                      CLICK
-                      <br />
-                      ME
-                    </button>
-                    <StepNextArrow
-                      label="Go to Make a Wish cake"
-                      onClick={() => goStep('make-a-wish')}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* GIFT 1C: "MAKE A WISH" Cake + Balloon Shinchan */}
-        {step === 'make-a-wish' && (
-          <div
-            key="step-make-a-wish"
-            className="animate-canva-slide relative z-20 flex-1 flex flex-col justify-center items-center py-2 space-y-3"
-          >
-            <div className="mx-auto w-full rounded-[28px] border-2 border-[#FFE8A3]/75 bg-[#0D0718]/86 px-5 sm:px-8 py-6 shadow-[0_0_38px_rgba(253,224,71,0.28),0_24px_56px_rgba(0,0,0,0.72)] flex flex-col items-center space-y-3">
-              <div className="rounded-xl border border-[#FFE8A3]/55 bg-gradient-to-r from-[#3B0F3D] via-[#1E0C3A] to-[#0C2D48] px-4 py-2 text-xs sm:text-sm font-extrabold text-[#FFE8A3] text-center">
-                Hi buddy, I&apos;m Shinchan! 🎂 Close your eyes and make the biggest birthday wish ever!
-              </div>
-
-              <svg
-                viewBox="0 0 600 84"
-                className="w-full max-w-xl overflow-visible drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]"
-                aria-hidden="true"
-              >
-                <defs>
-                  <path id="arch-wish-top" d="M 60,76 Q 300,10 540,76" />
-                </defs>
-                <text
-                  fill="#FFE8A3"
-                  stroke="#090410"
-                  strokeWidth="6"
-                  paintOrder="stroke"
-                  fontWeight="900"
-                  className="font-serif tracking-wide"
-                  fontSize="42"
-                >
-                  <textPath href="#arch-wish-top" startOffset="50%" textAnchor="middle">
-                    MAKE A WISH
-                  </textPath>
-                </text>
-              </svg>
-              <h1 className="sr-only">MAKE A WISH</h1>
-
-              <div className="w-full flex flex-col md:flex-row items-center md:items-end justify-center gap-4 sm:gap-8">
-                <div className="hidden md:flex flex-col items-center pb-12 text-[#FBCFE8] font-serif italic text-2xl font-black -rotate-6 space-y-2 drop-shadow-[0_2px_10px_rgba(244,114,182,0.5)]">
-                  <span>i love</span>
-                  <span className="-mt-2">you</span>
-                  <Heart className="w-5 h-5 fill-[#F472B6] text-[#F472B6]" />
-                </div>
-
-                <InteractiveMakeAWishCake />
-
-                <div className="flex items-end gap-3">
-                  <div className="animate-gift-bob md:-mr-5 lg:-mr-7">
-                    <ShinchanCharacter pose="balloons" className="w-36 sm:w-44 h-auto" />
-                  </div>
-                  <div className="pb-6">
-                    <StepNextArrow label="Return to gift boxes" onClick={() => goStep('gifts')} />
-                  </div>
                 </div>
               </div>
             </div>
