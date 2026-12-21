@@ -1,0 +1,6 @@
+{
+  "name": "Birthday Folio — Six-Chapter Animated Keepsake",
+  "description": "A six-page interactive editorial birthday greeting experience featuring 3D wax-seal envelope opening, kinetic typography, flipping memory plates, a wishes card deck, unwrapping keepsake gifts, and an interactive candlelight cake finale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
