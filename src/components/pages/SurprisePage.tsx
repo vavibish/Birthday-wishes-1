@@ -230,7 +230,7 @@ export function SurprisePage({
         headline={burstingGiftNum ? `Opening Gift Box ${burstingGiftNum}...` : undefined}
       />
 
-      <div className="animate-page-enter animate-dark-glow relative z-10 w-full max-w-5xl min-h-[540px] sm:min-h-[650px] rounded-[28px] sm:rounded-[34px] border-[3px] border-[#090410] bg-[#0B0614]/42 overflow-hidden flex flex-col justify-between p-4 sm:p-9 lg:p-11 transition-all duration-300">
+      <div className="animate-page-enter animate-dark-glow relative z-10 w-full max-w-5xl min-h-[540px] sm:min-h-[650px] rounded-[28px] sm:rounded-[34px] border-[3px] border-[#090410] bg-[#0B0614]/28 overflow-hidden flex flex-col justify-between p-4 sm:p-9 lg:p-11 transition-all duration-300">
         {/* Soft Luminous Inner Edge Accent for Gift Box 3 */}
         {step === 'fav-person' && (
           <div

@@ -48,7 +48,7 @@ export function LockPage({
 
     let isValid = false;
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 4500);
+    const timeoutId = window.setTimeout(() => controller.abort(), 8500);
 
     try {
       const timezone =

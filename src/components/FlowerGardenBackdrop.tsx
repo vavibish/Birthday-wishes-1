@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const GARDEN_BG_VIDEO_SRC = '/assets/aistudio/flower_garden_santhiya.mp4';
+const GARDEN_BG_VIDEO_SRC = '/assets/aistudio/flower_garden_vivid.mp4';
 
 interface FlowerGardenBackdropProps {
   /** Slightly stronger veil behind dense text cards */
@@ -45,7 +45,7 @@ export function FlowerGardenBackdrop({
               e.currentTarget.volume = 0;
             }
           }}
-          className="h-full w-full object-cover object-center scale-[1.03] brightness-[1.12] contrast-[1.06] saturate-[1.18]"
+          className="h-full w-full object-cover object-center scale-[1.01] brightness-[1.06] contrast-[1.08] saturate-[1.08]"
         />
       )}
 
